@@ -1,0 +1,179 @@
+{
+  "info": {
+    "_postman_id": "devconnect-lab01-group-a",
+    "name": "DevConnect Lab 01 - Group A",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "developerId",
+      "value": "1"
+    },
+    {
+      "key": "projectId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Developer",
+      "item": [
+        {
+          "name": "Create developer",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"API Verify\",\n  \"email\": \"api.verify@example.com\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Initial developer bio\",\n  \"githubUrl\": \"https://github.com/api-verify\",\n  \"linkedInUrl\": \"https://linkedin.com/in/api-verify\",\n  \"yearsOfExperience\": 5,\n  \"skillIds\": [1, 2]\n}"
+            }
+          }
+        },
+        {
+          "name": "List developers",
+          "request": {"method": "GET", "url": "{{baseUrl}}/developers"}
+        },
+        {
+          "name": "Get developer",
+          "request": {"method": "GET", "url": "{{baseUrl}}/developers/{{developerId}}"}
+        },
+        {
+          "name": "Search developers by skill",
+          "request": {"method": "GET", "url": "{{baseUrl}}/developers/search?skill=Java"}
+        },
+        {
+          "name": "Full update developer",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/developers/{{developerId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"API Verify Updated\",\n  \"email\": \"api.updated@example.com\",\n  \"phoneNumber\": \"+919876543211\",\n  \"bio\": \"Updated developer bio\",\n  \"githubUrl\": \"https://github.com/api-verify-updated\",\n  \"linkedInUrl\": \"https://linkedin.com/in/api-verify-updated\",\n  \"yearsOfExperience\": 7,\n  \"skillIds\": [1]\n}"
+            }
+          }
+        },
+        {
+          "name": "Patch developer",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/developers/{{developerId}}",
+            "body": {"mode": "raw", "raw": "{\n  \"bio\": \"Patched developer bio\"\n}"}
+          }
+        },
+        {
+          "name": "Patch developer explicit null",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/developers/{{developerId}}",
+            "body": {"mode": "raw", "raw": "{\n  \"githubUrl\": null\n}"}
+          }
+        },
+        {
+          "name": "Patch developer required null (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/developers/{{developerId}}",
+            "body": {"mode": "raw", "raw": "{\n  \"name\": null\n}"}
+          }
+        },
+        {
+          "name": "Duplicate developer (409)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate\",\n  \"email\": \"api.updated@example.com\",\n  \"phoneNumber\": \"+919876543212\",\n  \"bio\": \"Duplicate\",\n  \"yearsOfExperience\": 1,\n  \"skillIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Unknown developer (404)",
+          "request": {"method": "GET", "url": "{{baseUrl}}/developers/99999"}
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "item": [
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect API Verification\",\n  \"description\": \"Initial project description\",\n  \"ownerId\": 1,\n  \"githubUrl\": \"https://github.com/api-verify/project\",\n  \"skillIds\": [1, 2]\n}"
+            }
+          }
+        },
+        {
+          "name": "List projects",
+          "request": {"method": "GET", "url": "{{baseUrl}}/projects"}
+        },
+        {
+          "name": "Get project",
+          "request": {"method": "GET", "url": "{{baseUrl}}/projects/{{projectId}}"}
+        },
+        {
+          "name": "Search projects by skill",
+          "request": {"method": "GET", "url": "{{baseUrl}}/projects/search?skill=Spring%20Boot"}
+        },
+        {
+          "name": "Projects by developer",
+          "request": {"method": "GET", "url": "{{baseUrl}}/projects/developers/{{developerId}}"}
+        },
+        {
+          "name": "Full update project",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect API Verification Updated\",\n  \"description\": \"Updated project description\",\n  \"ownerId\": 1,\n  \"githubUrl\": \"https://github.com/api-verify/project-updated\",\n  \"skillIds\": [2]\n}"
+            }
+          }
+        },
+        {
+          "name": "Patch project",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "body": {"mode": "raw", "raw": "{\n  \"description\": \"Patched project description\"\n}"}
+          }
+        },
+        {
+          "name": "Patch project explicit null",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "body": {"mode": "raw", "raw": "{\n  \"githubUrl\": null\n}"}
+          }
+        },
+        {
+          "name": "Patch project required null (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "body": {"mode": "raw", "raw": "{\n  \"projectTitle\": null\n}"}
+          }
+        }
+      ]
+    }
+  ]
+}

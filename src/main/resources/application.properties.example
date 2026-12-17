@@ -1,0 +1,19 @@
+spring.application.name=DevConnect
+server.port=8080
+
+# Database connection. Set these environment variables locally.
+spring.datasource.url=${DEVCONNECT_DB_URL:jdbc:postgresql://localhost:5432/devconnecta}
+spring.datasource.username=${DEVCONNECT_DB_USERNAME:devconnect_a}
+spring.datasource.password=${DEVCONNECT_DB_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Connection pool
+spring.datasource.hikari.maximum-pool-size=10
+spring.datasource.hikari.minimum-idle=2
+spring.datasource.hikari.connection-timeout=30000
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
